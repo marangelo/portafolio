@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
+import Clawd from "../components/Clawd.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import PostList from "../components/PostList.astro";
 import Separator from "../components/Separator.astro";
@@ -16,6 +17,7 @@ const email = "endscom@gmail.com";
   <section class="flex flex-col gap-8 pt-4 md:flex-row-reverse md:items-center md:gap-12 md:pt-12">
     <div class="photo-frame w-36 shrink-0 md:w-80">
       <Image src="/sho-bw.png" width={640} height={640} format="webp" loading="eager" alt="Portrait of Maryan Espinoza" class="w-full rounded-2xl" />
+      <Clawd name="laptop" alt="Clawd, the Claude Code mascot, typing on a laptop" class="photo-clawd h-[60px] w-[60px] md:h-20 md:w-20" sideControl />
     </div>
     <div class="min-w-0">
     <p class="mb-2 text-xl">Hey there <span aria-hidden="true">👋</span></p>
@@ -45,13 +47,11 @@ const email = "endscom@gmail.com";
     </div>
   </section>
 
-  <section aria-labelledby="ai-title" class="mt-16 flex items-center gap-5 rounded-2xl border border-dashed border-base-content/30 bg-base-100 p-6">
-    <img src="/clawd/laptop-still.webp" alt="" width="80" height="80" class="h-20 w-20 shrink-0 [image-rendering:pixelated]" />
+  <section aria-labelledby="ai-title" class="mt-16 rounded-2xl border border-dashed border-base-content/30 bg-base-100 p-6">
     <div>
       <h2 id="ai-title" class="text-lg font-bold tracking-tight">Working with AI</h2>
       <p class="mt-1 max-w-prose">
-        I use Claude Code, an AI coding agent, as part of my work. This portfolio was improved with it, from the design and accessibility to the
-        deployment setup.
+        I build with AI agents like Claude Code: I set the limits, review every change and verify the results before anything goes live.
       </p>
     </div>
   </section>

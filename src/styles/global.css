@@ -183,3 +183,17 @@
     margin: 0.75rem 0 0 0.75rem;
   }
 }
+
+/* Clawd sits on the top edge of the frame. The sprite has 2 empty rows of 40 below the laptop. */
+.photo-frame > .photo-clawd {
+  position: absolute;
+  right: 1.75rem;
+  bottom: calc(100% + 0.75rem);
+  transform: translateY(5%);
+}
+
+@media (max-width: 767px) {
+  .photo-frame > .photo-clawd {
+    right: 0.75rem;
+  }
+}

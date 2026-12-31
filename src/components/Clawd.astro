@@ -1,11 +1,13 @@
 ---
 // Pixel art from Clawd 400 (CC BY 4.0). The credit required by the license is in Footer.astro.
 export interface Props {
-  name: "server" | "not-found";
+  name: "server" | "not-found" | "laptop";
   alt: string;
   class?: string;
+  /** Places the play/pause icon beside small figures instead of on top of them. */
+  sideControl?: boolean;
 }
-const { name, alt, class: className } = Astro.props;
+const { name, alt, class: className, sideControl = false } = Astro.props;
 ---
 
 <div class:list={["clawd group relative shrink-0", !className?.includes("h-") && "h-40 w-40", className]} data-clawd={name}>
@@ -17,7 +19,10 @@ const { name, alt, class: className } = Astro.props;
     class="absolute inset-0 flex items-end justify-end rounded-lg"
   >
     <span
-      class="grid h-7 w-7 place-items-center rounded-full bg-base-300 text-base-content opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
+      class:list={[
+        "grid h-7 w-7 place-items-center rounded-full bg-base-300 text-base-content opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
+        sideControl && "absolute bottom-2 right-full",
+      ]}
       aria-hidden="true"
     >
       <svg data-icon="play" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg>

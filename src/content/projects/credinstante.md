@@ -2,11 +2,22 @@
 title: "Credinstante"
 description: "Manages the portfolio of loans and the corresponding payments applied to these loans."
 pubDate: "Nov 20 2023"
+updatedDate: "Dec 07 2026"
 heroImage: "/app-01.png"
 tags: ['HTML', 'BOOTSTRAP', 'LARAVEL','MYSQL','DOCKER']
 ---
 
-A web application for managing loans and the payments applied to them. This page describes how it is deployed on a Hetzner virtual server.
+A web application for managing loans and the payments applied to them. It started in 2023 and I still develop it.
+
+## What it does
+
+- **Loans:** credit requests with approval, renewals, payment plans in PDF and payment history.
+- **Collections:** visits, payments, overdue loans and cash counts for each collector.
+- **Management:** dashboards, indicators, operating expenses and payroll, with exports to Excel.
+- **Control:** a different menu for each role, a login record and an activity monitor.
+- **Prize wheel:** a promotion for customers who are up to date with their payments.
+
+The latest version has a new design with light and dark themes, and tables that become cards on a phone.
 
 ## Built with
 
