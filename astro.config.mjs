@@ -5,6 +5,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://marangelo.lat',
+  site: 'https://me.endscom.com',
   integrations: [mdx(), sitemap(), tailwind()]
 });
