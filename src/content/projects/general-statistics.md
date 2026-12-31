@@ -6,36 +6,16 @@ heroImage: "/app-09.png"
 tags: ['HTML', 'BOOTSTRAP', 'LARAVEL', 'MYSQL', 'SQLSERVER', 'DOCKER']
 ---
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh viverra non semper suscipit posuere a pede.
-Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci. Aenean dignissim pellentesque felis.
-Morbi in sem quis dui placerat ornare. Pellentesque odio nisi euismod in pharetra a ultricies in diam. Sed arcu. Cras consequat.
+A sales dashboard that shows how the company's sales teams are doing against their goals.
 
+## What it shows
 
-## Features
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. 
+- Accumulated sales for the selected period and progress towards the goal.
+- Customers invoiced compared with the target.
+- Daily sales, trend, average ticket and number of products invoiced.
+- Goal completion for each sales route.
+- Share of sales by channel.
 
+## Built with
 
-## **Credinstante Features**
-
-### **Lorem ipsum**
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. 
-
-### **Lorem ipsum**
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. 
-
-
-### **Lorem ipsum**
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. 
-
-### **Lorem ipsum**
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. 
-
-## Lorem ipsum
-- Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-
-## Screenshots
-
-![App Screenshot](https://via.placeholder.com/468x300?text=App+Screenshot+Here)
-
-## How to View
-- Open a web browser and navigate to `http://app.credinstantes.com` [here](http://app.credinstantes.com)
+Laravel and Bootstrap, with data from MySQL and SQL Server, running on Docker.
