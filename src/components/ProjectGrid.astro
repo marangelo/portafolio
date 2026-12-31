@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import Tags from "./Tags.astro";
+
+const { entries, headingLevel: Heading = "h2", showTags = false, class: className = "md:grid-cols-2" } = Astro.props;
+---
+
+<ul class:list={["grid gap-7", className]}>
+  {
+    entries.map(({ slug, data }) => (
+      <li class="flex">
+        <article class="dashed-card w-full p-3">
+          <div>
+            {data.heroImage && (
+              <Image src={data.heroImage} width={750} height={422} format="webp" alt="" class="aspect-video w-full rounded-lg border border-base-300 object-cover" />
+            )}
+            <div class="px-1 pb-1 pt-4">
+              <Heading class="font-semibold leading-snug tracking-tight">
+                <a href={`/projects/${slug}`} class="card-link after:absolute after:inset-0 after:rounded-2xl">{data.title}</a>
+              </Heading>
+              <p class="mt-1 text-sm text-base-content/70">{data.description}</p>
+              {showTags && (
+                <div class="relative z-10 mt-3 w-fit">
+                  <Tags tags={data.tags} basePath="/projects" />
+                </div>
+              )}
+            </div>
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>

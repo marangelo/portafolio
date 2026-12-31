@@ -17,7 +17,7 @@ const date = dayjs(pubDate);
 const isProject = section === "projects";
 ---
 
-<BaseLayout title={title} description={description} image={heroImage} sideBarActiveItemID={section}>
+<BaseLayout title={title} description={description} image={heroImage} active={section}>
   <article class="prose prose-lg mx-auto max-w-[43rem] prose-img:mx-auto prose-img:rounded-lg" lang={lang}>
     <a href={`/${section}`} lang="en" class="inline-flex min-h-[2.75rem] items-center text-base text-primary no-underline underline-offset-4 hover:underline">
       &larr; {isProject ? "All projects" : "All posts"}

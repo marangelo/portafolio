@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import CardList from "@components/CardList.astro";
+import ProjectGrid from "@components/ProjectGrid.astro";
 import Pagination from "@components/Pagination.astro";
 import { getCollection } from "astro:content";
 
@@ -13,8 +13,8 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Projects" sideBarActiveItemID="projects">
+<BaseLayout title="Projects" active="projects">
   <h1 class="page-title mb-6">Projects</h1>
-  <CardList entries={page.data} basePath="/projects" />
+  <ProjectGrid entries={page.data} showTags />
   <Pagination page={page} />
 </BaseLayout>

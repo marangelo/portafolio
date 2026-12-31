@@ -12,7 +12,7 @@ const skills = [
 ];
 ---
 
-<BaseLayout title="CV" sideBarActiveItemID="cv">
+<BaseLayout title="CV" active="cv">
   <div class="flex items-center justify-between gap-6">
     <div>
       <h1 class="page-title">Maryan Espinoza</h1>
@@ -22,7 +22,7 @@ const skills = [
   </div>
 
   <section class="mt-10">
-    <h2 class="section-title mb-3">Profile</h2>
+    <h2 class="section-title mb-5">Profile</h2>
     <p class="max-w-prose">
       I develop web applications and look after the servers they run on. I have worked in IT since 2012, starting in user support and moving
       into software development, hosting and deployment. I like learning new tools and putting them to use at work.
@@ -30,8 +30,8 @@ const skills = [
   </section>
 
   <section class="mt-10">
-    <h2 class="section-title mb-3">Experience</h2>
-    <ol class="time-line-container">
+    <h2 class="section-title mb-5">Experience</h2>
+    <ol class="ml-2 border-l border-dashed border-base-content/40">
       <TimeLineElement title="Analyst and Programmer, UNIMARK, S.A." subtitle="Feb 2015 to present · Managua, Nicaragua">
         Develop web applications using HTML, CSS, JavaScript and Laravel, manage and maintain web servers, and implement hosting and application
         deployment. I have also administered Kubernetes clusters, handling CI/CD configuration and maintenance.
@@ -47,7 +47,7 @@ const skills = [
   </section>
 
   <section class="mt-10">
-    <h2 class="section-title mb-3">Skills</h2>
+    <h2 class="section-title mb-5">Skills</h2>
     <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
       {
         skills.map(({ group, items }) => (
@@ -61,8 +61,8 @@ const skills = [
   </section>
 
   <section class="mt-10">
-    <h2 class="section-title mb-3">Education</h2>
-    <ol class="time-line-container">
+    <h2 class="section-title mb-5">Education</h2>
+    <ol class="ml-2 border-l border-dashed border-base-content/40">
       <TimeLineElement title="Android Development with Java" subtitle="Jun 2016 · UNI, Managua, Nicaragua" />
       <TimeLineElement title="Interactive Basic English" subtitle="2012 · INATEC, Jinotepe, Nicaragua" />
       <TimeLineElement title="Systems and Computer Engineering" subtitle="2011 · Masaya, Nicaragua" />

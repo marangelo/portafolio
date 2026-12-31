@@ -1,16 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CardList from "../components/CardList.astro";
+import { Image } from "astro:assets";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import PostList from "../components/PostList.astro";
+import Separator from "../components/Separator.astro";
 import { getCollection } from "astro:content";
 
 const byDate = (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
-const lastProjects = (await getCollection("projects")).sort(byDate).slice(0, 4);
+const lastProjects = (await getCollection("projects")).sort(byDate).slice(0, 6);
 const lastPosts = (await getCollection("blog")).sort(byDate).slice(0, 3);
 const email = "endscom@gmail.com";
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <section class="pb-14 pt-4">
+<BaseLayout active="home">
+  <section class="flex flex-col gap-8 pt-4 md:flex-row-reverse md:items-center md:gap-12 md:pt-12">
+    <div class="photo-frame w-36 shrink-0 md:w-80">
+      <Image src="/sho-bw.png" width={640} height={640} format="webp" loading="eager" alt="Portrait of Maryan Espinoza" class="w-full rounded-2xl" />
+    </div>
+    <div class="min-w-0">
     <p class="mb-2 text-xl">Hey there <span aria-hidden="true">👋</span></p>
     <h1 class="display">I'm Maryan Espinoza</h1>
     <p class="mt-4 text-xl font-semibold leading-snug text-base-content/80 md:text-2xl">
@@ -35,9 +42,10 @@ const email = "endscom@gmail.com";
       </button>
     </div>
     <p id="copy-status" role="status" class="mt-2 min-h-[1.5rem] text-sm text-base-content/70"></p>
+    </div>
   </section>
 
-  <section aria-labelledby="ai-title" class="mb-14 flex items-center gap-5 border-y border-base-300 py-6">
+  <section aria-labelledby="ai-title" class="mt-16 flex items-center gap-5 rounded-2xl border border-dashed border-base-content/30 bg-base-100 p-6">
     <img src="/clawd/laptop-still.webp" alt="" width="80" height="80" class="h-20 w-20 shrink-0 [image-rendering:pixelated]" />
     <div>
       <h2 id="ai-title" class="text-lg font-bold tracking-tight">Working with AI</h2>
@@ -48,15 +56,19 @@ const email = "endscom@gmail.com";
     </div>
   </section>
 
+  <Separator />
+
   <section aria-labelledby="projects-title">
-    <h2 id="projects-title" class="section-title mb-2">Latest projects</h2>
-    <CardList entries={lastProjects} basePath="/projects" headingLevel="h3" />
-    <a href="/projects" class="inline-flex min-h-[2.75rem] items-center font-semibold text-primary underline-offset-4 hover:underline">All projects &rarr;</a>
+    <h2 id="projects-title" class="section-title mb-6">Latest projects</h2>
+    <ProjectGrid entries={lastProjects} headingLevel="h3" class="sm:grid-cols-2 lg:grid-cols-3" />
+    <div class="mt-10 text-center"><a href="/projects" class="btn btn-outline">View all projects</a></div>
   </section>
 
-  <section aria-labelledby="blog-title" class="mt-12">
-    <h2 id="blog-title" class="section-title mb-2">Latest from the blog</h2>
-    <CardList entries={lastPosts} basePath="/blog" headingLevel="h3" />
+  <Separator />
+
+  <section aria-labelledby="blog-title">
+    <h2 id="blog-title" class="section-title mb-6">Latest from the blog</h2>
+    <PostList entries={lastPosts} headingLevel="h3" />
   </section>
 </BaseLayout>
 

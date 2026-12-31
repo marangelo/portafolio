@@ -21,6 +21,14 @@ const socialImageURL = new URL(image, Astro.site);
 	<meta name="viewport" content="width=device-width" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
+	<!-- Apply the saved theme before the first paint. Without one, the system preference is used. -->
+	<script is:inline>
+		try {
+			const theme = localStorage.getItem("theme");
+			if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = `portfolio-${theme}`;
+		} catch {}
+	</script>
+
 	<!-- Primary Meta Tags -->
 	<title>{title}</title>
 	<meta name="title" content={title} />

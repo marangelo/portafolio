@@ -1,12 +1,20 @@
 ---
-const today = new Date();
+import SocialLinks from "./SocialLinks.astro";
+const year = new Date().getFullYear();
 ---
 
-<footer class="px-6 pb-8 pt-10 text-center text-sm text-base-content/70">
-  <p>&copy; {today.getFullYear()} Maryan Espinoza</p>
-  <a href="https://endscom.com" target="_blank" rel="noopener" class="inline-flex min-h-[2.75rem] items-center px-3 font-semibold text-base-content underline-offset-4 hover:underline">endscom.com</a>
-  <p class="text-xs">
-    Clawd (unofficial): <a href="https://github.com/khiqwq/clawd-400" target="_blank" rel="noopener" class="underline">Clawd 400</a> by 风花叶,
-    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="underline">CC BY 4.0</a>, modified
-  </p>
+<footer class="border-t border-dashed border-base-content/25 text-sm text-base-content/70">
+  <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-8 md:flex-row md:justify-between">
+    <div class="text-center md:text-left">
+      <p>
+        &copy; {year} Maryan Espinoza ·
+        <a href="https://endscom.com" target="_blank" rel="noopener" class="font-semibold text-base-content underline-offset-4 hover:underline">endscom.com</a>
+      </p>
+      <p class="mt-1 text-xs">
+        Clawd (unofficial): <a href="https://github.com/khiqwq/clawd-400" target="_blank" rel="noopener" class="underline">Clawd 400</a> by 风花叶,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="underline">CC BY 4.0</a>, modified
+      </p>
+    </div>
+    <SocialLinks />
+  </div>
 </footer>

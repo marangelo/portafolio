@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import CardList from "@components/CardList.astro";
+import ProjectGrid from "@components/ProjectGrid.astro";
 import Pagination from "@components/Pagination.astro";
 import { getCollection } from "astro:content";
 
@@ -21,9 +21,9 @@ const { page } = Astro.props;
 const { tag } = Astro.params;
 ---
 
-<BaseLayout title={`Projects: ${tag}`} sideBarActiveItemID="projects">
+<BaseLayout title={`Projects: ${tag}`} active="projects">
   <a href="/projects" class="inline-flex min-h-[2.75rem] items-center text-primary underline-offset-4 hover:underline">&larr; All projects</a>
   <h1 class="page-title mb-6">Projects: {tag}</h1>
-  <CardList entries={page.data} basePath="/projects" />
+  <ProjectGrid entries={page.data} showTags />
   <Pagination page={page} />
 </BaseLayout>

@@ -1,0 +1,30 @@
+---
+import dayjs from "dayjs";
+import localizedFormat from "dayjs/plugin/localizedFormat";
+
+const { entries, headingLevel: Heading = "h2" } = Astro.props;
+dayjs.extend(localizedFormat);
+---
+
+<ul class="space-y-6">
+  {
+    entries.map(({ slug, data }) => {
+      const date = dayjs(data.pubDate);
+      return (
+        <li>
+          <article class="dashed-card p-6" lang={data.lang}>
+            <div>
+              <Heading class="text-lg font-semibold leading-snug tracking-tight">
+                <a href={`/blog/${slug}`} class="card-link after:absolute after:inset-0 after:rounded-2xl">{data.title}</a>
+              </Heading>
+              <p class="mt-1 max-w-prose text-base-content/80">{data.description}</p>
+              <time datetime={date.format("YYYY-MM-DD")} lang="en" class="mt-3 block text-sm text-base-content/70">
+                {date.format("ll")}
+              </time>
+            </div>
+          </article>
+        </li>
+      );
+    })
+  }
+</ul>
