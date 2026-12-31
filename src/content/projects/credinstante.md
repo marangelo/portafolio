@@ -4,7 +4,7 @@ description: "Manages the portfolio of loans and the corresponding payments appl
 pubDate: "Nov 20 2023"
 heroImage: "/app-01.png"
 badge: "New"
-tags: ['HTML', 'BOOSTRAP', 'LARAVEL','MYSQL','DOCKER']
+tags: ['HTML', 'BOOTSTRAP', 'LARAVEL','MYSQL','DOCKER']
 ---
 Este Proyecto describe la arquitectura de una aplicación web desplegada en un servidor VPS de Hetzner. 
 

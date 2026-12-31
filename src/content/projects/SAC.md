@@ -3,7 +3,7 @@ title: "SAC Systems FrontEnd and BackEnd Developer"
 description: "Various dashboards that display relevant information for operational decision-making."
 pubDate: "Nov 18 2023"
 heroImage: "/app-03.png"
-tags: ['HTML', 'BOOSTRAP', 'LARAVEL','MYSQL','SQLSERVER','DOCKER']
+tags: ['HTML', 'BOOTSTRAP', 'LARAVEL','MYSQL','SQLSERVER','DOCKER']
 ---
 
 Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh viverra non semper suscipit posuere a pede.

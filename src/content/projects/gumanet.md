@@ -1,9 +1,9 @@
 ---
-title: "GUMANET Analyst FrontEnd and BackEnd Develope"
+title: "GUMANET Analyst FrontEnd and BackEnd Developer"
 description: "Various dashboards that display relevant information for operational decision-making."
 pubDate: "Oct 29 2023"
 heroImage: "/app-02.png"
-tags: ['HTML', 'BOOSTRAP', 'LARAVEL','MYSQL','SQLSERVER','DOCKER']
+tags: ['HTML', 'BOOTSTRAP', 'LARAVEL','MYSQL','SQLSERVER','DOCKER']
 ---
 
 
