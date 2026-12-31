@@ -1,3 +1,107 @@
-.time-line-container>div:last-child .education__time>.education__line {
-    display: none;
+.time-line-container > :last-child .education__line {
+  display: none;
+}
+
+/* Large text needs tighter tracking and leading than body copy. */
+.display {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.page-title {
+  font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  font-weight: 700;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--p));
+  outline-offset: 3px;
+}
+
+/* The visible chip stays small while its tap area grows on touch screens. */
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  text-decoration: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid hsl(var(--bc) / 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: hsl(var(--bc));
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.chip-link:hover .chip {
+  border-color: hsl(var(--p));
+  background: hsl(var(--p) / 0.1);
+}
+
+.chip-link:active .chip {
+  background: hsl(var(--p) / 0.2);
+}
+
+.card-row {
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.card-row:hover {
+  background: hsl(var(--b2));
+}
+
+.card-row:has(.card-link:active) {
+  transform: scale(0.99);
+}
+
+@media (pointer: coarse) {
+  .chip-link {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-row:has(.card-link:active) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: hsl(var(--b1));
+    backdrop-filter: none;
+  }
+}
+
+.clawd > button[hidden] {
+  display: none;
 }

@@ -1,45 +1,48 @@
 ---
 import { type BlogSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
+import Tags from "../components/Tags.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
+import { Image } from "astro:assets";
 
-export interface Props extends BlogSchema {}
+export interface Props extends BlogSchema {
+  section: "blog" | "projects";
+}
 
-const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], lang, section } = Astro.props;
 
 dayjs.extend(localizedFormat);
-const displayDate = dayjs(pubDate).format("ll")
-
-import { Image } from "astro:assets";
+const date = dayjs(pubDate);
+const isProject = section === "projects";
 ---
 
-<BaseLayout title={title} description={description} image={heroImage}>
-  <main class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />}
-      <h1 class="title my-2 text-4xl font-bold">{title}</h1>
-      {pubDate && <time>{displayDate}</time>}
-      <br />
-      {badge && <div class="badge badge-secondary my-1">{badge}</div>}
-      {
-        tags &&
-          tags.map((tag) => (
-            <a href={`/blog/tag/${tag}`} class="badge badge-outline ml-2 no-underline">
-              {tag}
-            </a>
-          ))
-      }
-      {
-        updatedDate && (
-          <div>
-            {" "}
-            Last updated on <time>{updatedDate}</time>{" "}
-          </div>
-        )
-      }
-      <div class="divider my-2"></div>
-      <slot />
-    </article>
-  </main>
+<BaseLayout title={title} description={description} image={heroImage} sideBarActiveItemID={section}>
+  <article class="prose prose-lg mx-auto max-w-[43rem] prose-img:mx-auto prose-img:rounded-lg" lang={lang}>
+    <a href={`/${section}`} lang="en" class="inline-flex min-h-[2.75rem] items-center text-base text-primary no-underline underline-offset-4 hover:underline">
+      &larr; {isProject ? "All projects" : "All posts"}
+    </a>
+    {
+      heroImage && (
+        <Image
+          width={750}
+          height={422}
+          format="webp"
+          src={heroImage}
+          alt={isProject ? `Screenshot of ${title}` : ""}
+          loading="eager"
+          class="mb-6 mt-2 w-full"
+        />
+      )
+    }
+    <h1 class="page-title mb-2">{title}</h1>
+    <p class="my-0 text-base text-base-content/70">
+      <time datetime={date.format("YYYY-MM-DD")}>{date.format("ll")}</time>
+      {updatedDate && <span> · Updated {updatedDate}</span>}
+      {badge && <span class="badge badge-primary ml-2">{badge}</span>}
+    </p>
+    <Tags tags={tags} basePath={`/${section}`} />
+    <hr class="my-6" />
+    <slot />
+  </article>
 </BaseLayout>

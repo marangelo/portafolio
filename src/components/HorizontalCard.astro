@@ -1,68 +1,37 @@
 ---
-const { 
-  title, 
-  img, 
-  desc, 
-  url, 
-  badge, 
-  tags, 
-  target = "_blank" ,
-  tech,
-  pubDate,
-} = Astro.props;
-
 import { Image } from "astro:assets";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
+import Tags from "./Tags.astro";
+
+const { title, img, desc, url, badge, tags, target = "_blank", pubDate, headingLevel: Heading = "h2" } = Astro.props;
+
 dayjs.extend(localizedFormat);
-const displayDate = pubDate && dayjs(pubDate).format("ll")
-
-
-const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
+const date = pubDate && dayjs(pubDate);
+const basePath = url.split("/").slice(0, -1).join("/");
 ---
 
-<div class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]">
-    <div class="hero-content flex-col md:flex-row">
-      { img && (
-          <a href={url} target={target} class="shrink-0">
-          <Image
-            src={img}
-            width={750}
-            height={422}
-            format="webp"
-            alt={title}
-            class="max-w-full md:max-w-[13rem] rounded-lg"
-          />
-          </a>
-        )
-      }
-      <div class="grow w-full">
-        <a href={url} target={target} class="block">
-        <h1 class="text-xl font-bold">
-          {title}
-          {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
-        </h1>
-        <p class="py-1 text-1xl">{desc}</p>
-        {displayDate && <div class="text-sm opacity-50">{displayDate}</div>}
-        </a>
-        <div class="card-actions justify-end">
-          {
-            tags && tags.map((tag) => (
-                <a href={`${tag_url}/${tag}`} class="badge badge-outline">
-                  {tag}
-                </a>
-              ))
-          }
-        </div>
-        <div class="mt-4 flex flex-wrap gap-1">
-          {
-            tech && tech.map((techItem) => (
-              <span class="rounded border border-indigo-500 bg-indigo-500 px-2.5 py-0.5 text-xs text-white">
-                  {techItem}
-              </span>
-            ))
-          }
-        </div>
-      </div>
+<article class="card-row relative flex flex-col gap-4 rounded-xl p-4 md:flex-row md:items-center">
+  {
+    img && (
+      <Image src={img} width={750} height={422} format="webp" alt="" class="w-full rounded-lg md:w-52 md:shrink-0" />
+    )
+  }
+  <div class="min-w-0 grow">
+    <Heading class="text-xl font-bold leading-snug tracking-tight">
+      <a href={url} target={target} class="card-link rounded after:absolute after:inset-0 after:rounded-xl">{title}</a>
+      {badge && <span class="badge badge-primary ml-2 align-middle">{badge}</span>}
+    </Heading>
+    <p class="mt-1 max-w-prose">{desc}</p>
+    {
+      date && (
+        <time datetime={date.format("YYYY-MM-DD")} class="mt-1 block text-sm text-base-content/70">
+          {date.format("ll")}
+        </time>
+      )
+    }
+    <div class="relative z-10 mt-2 w-fit">
+      <Tags tags={tags} basePath={basePath} />
     </div>
-</div>
+  </div>
+</article>

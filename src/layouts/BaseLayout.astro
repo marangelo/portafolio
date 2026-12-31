@@ -10,17 +10,23 @@ const { image, title = SITE_TITLE, description = SITE_DESCRIPTION, includeSideba
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="lofi">
+<html lang="en">
   <head>
     <BaseHead title={title} description={description} image={image} />
   </head>
   <body>
-    <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-content bg-base-100">
-        <Header title={SITE_TITLE} />
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-content"
+    >
+      Skip to content
+    </a>
+    <div class:list={["bg-base-100", includeSidebar && "drawer lg:drawer-open"]}>
+      {includeSidebar && <input id="my-drawer" type="checkbox" class="drawer-toggle" tabindex="-1" aria-hidden="true" />}
+      <div class="drawer-content min-w-0 bg-base-100">
+        <Header includeSidebar={includeSidebar} />
         <div class="md:flex md:justify-center">
-          <main class="p-6 pt-10 lg:max-w-[900px] max-w-[100vw]">
+          <main id="main" tabindex="-1" class="w-full max-w-[900px] p-6 pt-10 outline-none">
             <slot />
           </main>
         </div>

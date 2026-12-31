@@ -1,0 +1,51 @@
+---
+// Pixel art from Clawd 400 (CC BY 4.0). The credit required by the license is in Footer.astro.
+export interface Props {
+  name: "server" | "not-found";
+  alt: string;
+  class?: string;
+}
+const { name, alt, class: className } = Astro.props;
+---
+
+<div class:list={["clawd group relative shrink-0", !className?.includes("h-") && "h-40 w-40", className]} data-clawd={name}>
+  <img src={`/clawd/${name}-still.webp`} alt={alt} width="240" height="240" class="h-full w-full [image-rendering:pixelated]" />
+  <button
+    type="button"
+    hidden
+    aria-label="Play animation"
+    class="absolute inset-0 flex items-end justify-end rounded-lg"
+  >
+    <span
+      class="grid h-7 w-7 place-items-center rounded-full bg-base-300 text-base-content opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
+      aria-hidden="true"
+    >
+      <svg data-icon="play" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg>
+      <svg data-icon="pause" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
+    </span>
+  </button>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-clawd]").forEach((figure) => {
+    const image = figure.querySelector("img");
+    const button = figure.querySelector("button");
+    if (!image || !button) return;
+
+    let playing = false;
+    const setPlaying = (next: boolean) => {
+      playing = next;
+      image.src = `/clawd/${figure.dataset.clawd}${playing ? "" : "-still"}.webp`;
+      button.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+      figure.querySelector('[data-icon="play"]')?.classList.toggle("hidden", playing);
+      figure.querySelector('[data-icon="pause"]')?.classList.toggle("hidden", !playing);
+    };
+
+    button.hidden = false;
+    button.addEventListener("click", () => setPlaying(!playing));
+    reduceMotion.addEventListener("change", () => setPlaying(!reduceMotion.matches));
+    setPlaying(!reduceMotion.matches);
+  });
+</script>

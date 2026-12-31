@@ -1,0 +1,12 @@
+---
+const { page } = Astro.props;
+---
+
+{
+  (page.url.prev || page.url.next) && (
+    <nav aria-label="Pagination" class="my-10 flex justify-between">
+      {page.url.prev ? <a href={page.url.prev} class="btn btn-ghost">&larr; Newer</a> : <span />}
+      {page.url.next ? <a href={page.url.next} class="btn btn-ghost">Older &rarr;</a> : <span />}
+    </nav>
+  )
+}

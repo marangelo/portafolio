@@ -1,0 +1,21 @@
+---
+export interface Props {
+  tags?: string[];
+  basePath: string;
+}
+const { tags = [], basePath } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="not-prose flex list-none flex-wrap gap-x-2 p-0" aria-label="Tags">
+      {tags.map((tag) => (
+        <li class="m-0 p-0">
+          <a href={`${basePath}/tag/${encodeURIComponent(tag)}`} class="chip-link">
+            <span class="chip">{tag}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,104 +1,71 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Clawd from "../components/Clawd.astro";
 import TimeLineElement from "../components/cv/TimeLine.astro";
+
+const skills = [
+  { group: "Back end", items: ["Laravel", "CodeIgniter", "MVC"] },
+  { group: "Front end", items: ["HTML", "Bootstrap", "JavaScript"] },
+  { group: "Mobile", items: ["Android (Java)"] },
+  { group: "Databases", items: ["MySQL", "SQL Server"] },
+  { group: "Servers and DevOps", items: ["Docker", "Kubernetes (basic)", "CI/CD pipelines", "Ubuntu Server", "Linux terminal", "Git and GitHub"] },
+];
 ---
 
-<BaseLayout title="Resume" sideBarActiveItemID="cv">
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Profile</div>
+<BaseLayout title="CV" sideBarActiveItemID="cv">
+  <div class="flex items-center justify-between gap-6">
+    <div>
+      <h1 class="page-title">Maryan Espinoza</h1>
+      <p class="mt-1 text-lg text-base-content/70">Analyst and programmer in Managua, Nicaragua</p>
+    </div>
+    <Clawd name="server" alt="Clawd plugging in a server" class="hidden sm:block" />
   </div>
 
-  <div class="mb-10 text-justify">
-    👋 Greetings, I'm Maryan Espinoza, and I'm excited to present my portfolio, offering a glimpse into the diverse projects that have defined my journey as a passionate programmer and tech 
-    enthusiast. With a relentless curiosity, I actively seek to master new tools, ensuring a continuous growth that empowers me to consistently deliver value in any environment. 
-    Thank you for taking the time to discover the dynamic world of my contributions.
-  </div>
+  <section class="mt-10">
+    <h2 class="section-title mb-3">Profile</h2>
+    <p class="max-w-prose">
+      I develop web applications and look after the servers they run on. I have worked in IT since 2012, starting in user support and moving
+      into software development, hosting and deployment. I like learning new tools and putting them to use at work.
+    </p>
+  </section>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Skills</div>
-  </div>
+  <section class="mt-10">
+    <h2 class="section-title mb-3">Experience</h2>
+    <ol class="time-line-container">
+      <TimeLineElement title="Analyst and Programmer, UNIMARK, S.A." subtitle="Feb 2015 to present · Managua, Nicaragua">
+        Develop web applications using HTML, CSS, JavaScript and Laravel, manage and maintain web servers, and implement hosting and application
+        deployment. I have also administered Kubernetes clusters, handling CI/CD configuration and maintenance.
+      </TimeLineElement>
+      <TimeLineElement title="Analyst and Programmer, PRIDE DENIM MILLS" subtitle="Jun 2014 to Mar 2015 · Managua, Nicaragua">
+        Diagnosed and repaired technical issues, helped users with technical difficulties, and installed operating systems and software.
+      </TimeLineElement>
+      <TimeLineElement title="Analyst and Programmer, DUQCISA" subtitle="Nov 2012 to Jun 2014 · Managua, Nicaragua">
+        Provided software and hardware support. Installed, set up and updated operating systems and applications, and repaired or replaced
+        defective equipment parts.
+      </TimeLineElement>
+    </ol>
+  </section>
 
-  <ul class="list-disc md:columns-5 columns-2 mx-6 mb-10">
-    <li>MVC</li>
-    <li>Laravel</li>
-    <li>Codeigniter</li>
-    <li>HTML</li>
-    <li>Bootstrap</li>
-    <li>JavaScript</li>
-    <li>Dev. Android (Java)</li>
-    <li>MySQL</li>
-    <li>SQL Server </li>
-    <li>Terminal Linux</li>
-    <li>Ubuntu Server</li>
-    <li>Git & GitHub</li>
-    <li>Kubernetes (Basic)</li>   
-    <li>Docker</li>    
-    <li>Pipeline</li>
-  </ul>
-  
+  <section class="mt-10">
+    <h2 class="section-title mb-3">Skills</h2>
+    <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+      {
+        skills.map(({ group, items }) => (
+          <div>
+            <dt class="font-semibold">{group}</dt>
+            <dd>{items.join(", ")}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Education</div>
-  </div>
-
-  <div class="time-line-container grid gap-4 mb-10">
-    
-    <TimeLineElement
-      title="Dev. para Android con java"
-      subtitle="Jun. 2016 at UNI , Managua , Nicaragua"
-    />
-    <TimeLineElement
-    title="Ingles Básico Interactivo"
-    subtitle="2012 at INATEC , Jinotepe , Nicaragua"
-  />
-  <TimeLineElement
-      title="Ing. Sistema &amp; computación"
-      subtitle="2011 at Masaya, Nicaragua"
-    />
-  </div>
-
-  
-
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Experience</div>
-  </div>
-
-  <div class="time-line-container mb-10">
-    <TimeLineElement
-      title="Analyst & Programmer at UNIMARK S, A"
-      subtitle="From Feb. 2015 to Present at UNIMARK S, A, Managua, Nicaragua"
-    >
-      
-    Develop web applications using HTML, CSS, JavaScript, and Laravel, as well as manage and maintain
-web servers and implement hosting solutions and application deployment. I have also administered Kubernetes clusters, handling the configuration and maintenance of CI/CD and application deployment.
-    </TimeLineElement>
-    <TimeLineElement
-      title="Analyst & Programmer at PRIDE DENIM MILLS "
-      subtitle="From Jun. 2014 to Mar. 2015, Managua, Nicaragua"
-    >
-      
-    Tasks included diagnosing and repairing technical issues, providing advice and assistance to users with technical difficulties. Additionally, I performed operating system installations and software installations.
-    </TimeLineElement>
-    <TimeLineElement
-      title="Analyst & Programmer at DUQCISA "
-      subtitle="From Nov. 2012 to Jun. 2014, Managua, Nicaragua"
-    >
-    My job involved providing support to users  (software and hardware). I was responsible for installing, setting up, and updating operating systems and applications, as well as fixing and replacing defective parts of different equipments.     </TimeLineElement>
-</div>
-
-
-  <!-- <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Certifications</div>
-  </div>
-
-  <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>
-      <a href="#" target="_blank"> Certification Name (with link)</a>
-    </li>
-    <li>
-      <a href="#" target="_blank"> Certification Name (with link)</a>
-    </li>
-  </ul> -->
-
-  
+  <section class="mt-10">
+    <h2 class="section-title mb-3">Education</h2>
+    <ol class="time-line-container">
+      <TimeLineElement title="Android Development with Java" subtitle="Jun 2016 · UNI, Managua, Nicaragua" />
+      <TimeLineElement title="Interactive Basic English" subtitle="2012 · INATEC, Jinotepe, Nicaragua" />
+      <TimeLineElement title="Systems and Computer Engineering" subtitle="2011 · Masaya, Nicaragua" />
+    </ol>
+  </section>
 </BaseLayout>
