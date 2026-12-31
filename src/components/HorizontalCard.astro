@@ -15,16 +15,16 @@ import { Image } from "astro:assets";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
 dayjs.extend(localizedFormat);
-const displayDate = dayjs(pubDate).format("ll")
+const displayDate = pubDate && dayjs(pubDate).format("ll")
 
 
 const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
 ---
 
 <div class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]">
-  <a href={url} target={target}> 
     <div class="hero-content flex-col md:flex-row">
       { img && (
+          <a href={url} target={target} class="shrink-0">
           <Image
             src={img}
             width={750}
@@ -33,15 +33,18 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
             alt={title}
             class="max-w-full md:max-w-[13rem] rounded-lg"
           />
+          </a>
         )
       }
       <div class="grow w-full">
+        <a href={url} target={target} class="block">
         <h1 class="text-xl font-bold">
           {title}
           {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
         </h1>
         <p class="py-1 text-1xl">{desc}</p>
-        <div class="text-sm opacity-50">{displayDate}</div>
+        {displayDate && <div class="text-sm opacity-50">{displayDate}</div>}
+        </a>
         <div class="card-actions justify-end">
           {
             tags && tags.map((tag) => (
@@ -59,9 +62,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
               </span>
             ))
           }
-
-          
+        </div>
       </div>
     </div>
-  </a>
 </div>
